@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="/css/homepage.css" />
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+		/>
+		<script defer src="/scripts/carrinho.js"></script>
+		<title>Habib's Heltai - Home</title>
+	</head>
+	<body>
+		<div id="modal" class="hide">
+			<div class="modal-header">
+				<h2>Meu carrinho</h2>
+				<button id="close-modal">Fechar</button>
+			</div>
+			<div class="modal-body">
+				<div class="cart" id="cart">
+					<div class="cart-items" id="cart-items"></div>
+					<div class="total" id="total">Total: R$ 0.00</div>
+					<button id="finalizar-compra">
+						Finalizar Compra
+					</button>
+				</div>
+				<div
+					class="payment-options"
+					id="payment-options"
+					style="display: none"
+				>
+					<h2>Escolha o método de pagamento</h2>
+					<button id="cartao">Cartão</button>
+					<button id="pix">PIX</button>
+				</div>
+			</div>
+		</div>
+		<header>
+			<h1>Habib's Heltai</h1>
+			<nav>
+				<a href="/">Home</a>
+				<a href="/cardapio">Cardápio</a>
+				<a href="/pedido">Faça seu pedido</a>
+
+				<a id="open-modal">
+					<i class="fa-solid fa-cart-shopping"></i>
+				</a>
+			</nav>
+		</header>
+
+		<main>
+			<div class="text-content">
+				<h2>A verdadeira experiência<br />de pizza artesanal</h2>
+				<p>
+					Descubra sabores irresistíveis feitos com ingredientes
+					frescos, massa crocante e aquele toque especial que só a
+					Pizzaria Heltai oferece. Sinta o sabor da tradição!
+				</p>
+				<a href="/cardapio" class="btn-primary"
+					>Confira nosso cardápio</a
+				>
+			</div>
+			<div class="hero-image">
+				<img
+					src="./img/pizza.jpg"
+					alt="Pizza artesanal deliciosa"
+				/>
+			</div>
+		</main>
+
+		<footer>
+			&copy; 2025 Habib's Heltai - Todos os direitos reservados.
+		</footer>
+	</body>
+</html>

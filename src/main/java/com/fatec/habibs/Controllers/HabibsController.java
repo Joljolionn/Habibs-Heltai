@@ -8,16 +8,16 @@ public class HabibsController {
     
     @GetMapping(path = "/")
     public String home(){
-        return "Homepage";
+        return "homepage";
     }
 
     @GetMapping(path= "cardapio")
     public String cardapio(){
-        return "Cardapio";
+        return "cardapio";
     }
 
     @GetMapping(path= "pedido")
     public String pedido(){
-        return "Pedido";
+        return "pedido";
     }
 }

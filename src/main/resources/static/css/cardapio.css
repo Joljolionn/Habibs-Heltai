@@ -214,23 +214,59 @@ footer {
     padding: 1rem;
 }
 
-
-
 /* Estilos do modal */
-.modal {
-    display: none;
-    /* Esconde o modal inicialmente */
+
+#modal {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    /* Fundo escuro */
-    justify-content: center;
-    align-items: center;
-    z-index: 2;
+    left: 50%;
+    top: 50%;
+    width: 500px;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 1.2rem;
+    border-radius: 0.5rem;
+    z-index: 10;
+    transition: 0.5s;
+    opacity: 1;
+    pointer-events: all;
 }
+
+#modal * {
+    margin: 15px;
+}
+
+#modal.hide {
+    opacity: 0;
+    pointer-events: none;
+    top: 0;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+}
+
+.modal-body {
+    height: 500px;
+    max-height: 60%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-body p {
+    margin-bottom: 1rem;
+}
+
+
+/* Estilos do modal de personalizada*/
+
 
 .modal-content {
     background-color: white;
@@ -244,72 +280,6 @@ footer {
     color: red;
     font-size: 24px;
     cursor: pointer;
-}
-
-@media (max-width: 600px) {
-    body {
-        margin: 1rem;
-        padding: 1rem;
-    }
-}
-
-
-#fade,
-#modal {
-    transition: 0.5s;
-    opacity: 1;
-    pointer-events: all;
-}
-
-#fade {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    background-color: rgba(0, 0, 0, 0.6);
-    z-index: 5;
-}
-
-#modal {
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    background-color: #fff;
-    z-index: 10;
-    width: 500px;
-    max-width: 90%;
-    padding: 1.2rem;
-    border-radius: 0.5rem;
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ccc;
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
-}
-
-.modal-body p {
-    margin-bottom: 1rem;
-}
-
-#modal.hide,
-#fade.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-#modal.hide {
-    top: 0;
-}
-
-#modal * {
-    margin: 15px;
 }
 
 .modal-preco {
@@ -327,7 +297,7 @@ footer {
 }
 
 .modal-coberturas label {
-    margin: 10px; /* distancia cada label do outro */
+    margin: 10px; 
     display: flex;
-    align-items: center; /* alinha checkbox e texto */
+    align-items: center;
 }

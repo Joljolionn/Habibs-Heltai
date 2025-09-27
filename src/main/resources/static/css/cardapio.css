@@ -252,7 +252,7 @@ footer {
 
 .modal-body {
     height: 500px;
-    max-height: 60%;
+    max-height: 60vh;
     overflow-y: auto;
     overflow-x: hidden;
     display: flex;

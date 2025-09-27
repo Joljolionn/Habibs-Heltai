@@ -267,6 +267,21 @@ footer {
 
 /* Estilos do modal de personalizada*/
 
+#pizzaModal { /* O container que cobre a tela inteira */
+    /* Posicionamento e Overlay */
+    position: fixed; /* Fixa na viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo semi-transparente */
+    display: flex; /* Permite centralizar o modal-content */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    z-index: 20; /* Garante que fique acima de todos (header, #modal, etc.) */
+    
+    /* Nota: 'display: none' no HTML fará com que não seja visto inicialmente */
+}
 
 .modal-content {
     background-color: white;
@@ -296,7 +311,7 @@ footer {
     justify-content: center;
 }
 
-.modal-coberturas label {
+.modal-coberturas input {
     margin: 10px; 
     display: flex;
     align-items: center;

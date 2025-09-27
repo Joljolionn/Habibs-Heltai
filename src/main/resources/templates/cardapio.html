@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,6 +13,56 @@
 		<title>Habib's Heltai - Cardápio</title>
 	</head>
 	<body>
+		<div id="pizzaModal" class="modal" style="display: none">
+			<div class="modal-content">
+				<div class="modal-preco">
+					<p>Preço: R$ <span id="precoAtual">20.00</span></p>
+					<span class="close" id="closeModalBtn">&times;</span>
+				</div>
+				<h2>Personalize sua pizza</h2>
+
+				<label for="massa">Escolha a Massa (Borda)</label>
+				<select id="massa">
+					<option
+						th:each="massa : ${massas}"
+						th:value="${massa.chave}"
+						th:text="${massa.nomeExibicao} + ' - R$' + ${#numbers.formatDecimal(massa.preco, 0, 'COMMA', 2, 'POINT')}"
+						th:attr="data-preco=${massa.preco}"
+					></option>
+				</select>
+				<label for="tamanho">Escolha a Tamanho</label>
+				<select id="tamanho">
+					<option
+						th:each="tamanho : ${tamanhos}"
+						th:value="${tamanho.chave}"
+						th:text="${tamanho.nomeExibicao} + ' - R$' + ${#numbers.formatDecimal(tamanho.preco, 0, 'COMMA', 2, 'POINT')}"
+						th:attr="data-preco=${tamanho.preco}"
+					></option>
+				</select>
+				<label for="molho">Escolha a Molho</label>
+				<select id="molho">
+					<option
+						th:each="molho : ${molhos}"
+						th:value="${molho.chave}"
+						th:text="${molho.nomeExibicao} + ' - R$' + ${#numbers.formatDecimal(molho.preco, 0, 'COMMA', 2, 'POINT')}"
+						th:attr="data-preco=${molho.preco}"
+					></option>
+				</select>
+				<label for="cobertura">Escolha a Cobertura</label>
+				<div class="modal-coberturas">
+					<input
+						th:each="cobertura : ${coberturas}"
+						th:value="${cobertura.chave}"
+						th:text="${cobertura.nomeExibicao} + ' - R$' + ${#numbers.formatDecimal(cobertura.preco, 0, 'COMMA', 2, 'POINT')}"
+						th:attr="data-preco=${cobertura.preco}"
+                        type="checkbox"
+					></input>
+				</div>
+                
+                <button id="finalizarPedidoBtn">Finalizar Pedido</button>
+
+			</div>
+		</div>
 		<div id="modal" class="hide">
 			<div class="modal-header">
 				<h2>Meu carrinho</h2>
@@ -35,7 +85,7 @@
 				</div>
 			</div>
 		</div>
-		
+
 		<header>
 			<h1>Pizzaria Heltai</h1>
 			<nav>

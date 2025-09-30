@@ -8,9 +8,9 @@
 			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
 		/>
 		<link rel="stylesheet" href="/css/cardapio.css" />
-		<script defer src="/scripts/carrinho.js"></script>
-		<script defer src="/scripts/cardapio.js"></script>
-		<title>Habib's Heltai - Cardápio</title>
+		<script defer src="/scripts/carrinho1.js"></script>
+		<script defer src="/scripts/cardapio2.js"></script>
+		<title>Habibs Heltai - Cardápio</title>
 	</head>
 	<body>
 		<div id="pizzaModal" class="modal" style="display: none">
@@ -19,7 +19,7 @@
 					<p>Preço: R$ <span id="precoAtual">20.00</span></p>
 					<span class="close" id="closeModalBtn">&times;</span>
 				</div>
-				<h2>Personalize sua pizza</h2>
+				<h2>Personalize sua esfiha</h2>
 
 				<label for="massa">Escolha a Massa (Borda)</label>
 				<select id="massa">
@@ -28,15 +28,6 @@
 						th:value="${massa.chave}"
 						th:text="${massa.nomeExibicao} + ' - R$' + ${#numbers.formatDecimal(massa.preco, 0, 'COMMA', 2, 'POINT')}"
 						th:attr="data-preco=${massa.preco}"
-					></option>
-				</select>
-				<label for="tamanho">Escolha a Tamanho</label>
-				<select id="tamanho">
-					<option
-						th:each="tamanho : ${tamanhos}"
-						th:value="${tamanho.chave}"
-						th:text="${tamanho.nomeExibicao} + ' - R$' + ${#numbers.formatDecimal(tamanho.preco, 0, 'COMMA', 2, 'POINT')}"
-						th:attr="data-preco=${tamanho.preco}"
 					></option>
 				</select>
 				<label for="molho">Escolha a Molho</label>
@@ -87,11 +78,11 @@
 		</div>
 
 		<header>
-			<h1>Pizzaria Heltai</h1>
+			<h1>Habibs Heltai</h1>
 			<nav>
 				<a href="/">Home</a>
 				<a href="/cardapio">Cardápio</a>
-				<a href="/pedido">Faça seu pedido</a>
+				<a href="/pedido">Histórico</a>
 
 				<a id="open-modal">
 					<i class="fa-solid fa-cart-shopping"></i>
@@ -102,41 +93,41 @@
 		<main>
 			<h2>Nosso Cardápio</h2>
 			<div class="grid">
-				<div class="pizza-card" id="pizza-margherita">
-					<h3>Margherita</h3>
-					<p>Queijo mussarela, molho de tomate, manjericão fresco</p>
-					<div class="price">R$ 35,00</div>
+				<div class="pizza-card" id="esfiha-carne">
+					<h3>Carne</h3>
+					<p>Recheio suculento de carne moída com tomate e cebola bem temperada, no ponto certo</p>
+					<div class="price">R$ 3,99</div>
 				</div>
-				<div class="pizza-card" id="pizza-calabresa">
+				<div class="pizza-card" id="esfiha-calabresa">
 					<h3>Calabresa</h3>
-					<p>Calabresa fatiada, cebola roxa, azeitonas pretas</p>
-					<div class="price">R$ 40,00</div>
+					<p>Calabresa saborosa coberta com cebolas frescas, garantindo um sabor irresistível</p>
+					<div class="price">R$ 4,99</div>
 				</div>
-				<div class="pizza-card" id="pizza-portuguesa">
-					<h3>Portuguesa</h3>
-					<p>Presunto, ovo cozido, ervilha, cebola</p>
-					<div class="price">R$ 45,00</div>
+				<div class="pizza-card" id="esfiha-queijo">
+					<h3>Queijo</h3>
+					<p>Mussarela derretida no ponto certo, saborosa e macia</p>
+					<div class="price">R$ 5,99</div>
 				</div>
-				<div class="pizza-card" id="pizza-frango">
-					<h3>Frango com Catupiry</h3>
-					<p>Frango desfiado, catupiry, milho verde</p>
-					<div class="price">R$ 42,00</div>
+				<div class="pizza-card" id="esfiha-frango">
+					<h3>Frango</h3>
+					<p>Frango desfiado temperado, leve e saboroso, na massa fofinha</p>
+					<div class="price">R$ 5,49</div>
 				</div>
-				<div class="pizza-card" id="pizza-vegetariana">
-					<h3>Vegetariana</h3>
-					<p>Tomate, pimentão, cebola, milho, azeitonas</p>
-					<div class="price">R$ 38,00</div>
+				<div class="pizza-card" id="esfiha-vegetariana">
+					<h3>Batata Palha</h3>
+					<p>Mussarela derretida com a crocância irresistível da batata palha</p>
+					<div class="price">R$ 6,49</div>
 				</div>
 				<div class="pizza-card" id="custom">
 					<h3>Á Moda do Cliente</h3>
-					<p>Monte sua própria pizza!</p>
-					<div class="price">R$ 22,00 - R$ 88,00</div>
+					<p>Monte sua Esfiha!</p>
+					<div class="price">R$ 5,49 - R$ 6,99</div>
 				</div>
 			</div>
 		</main>
 
 		<footer>
-			&copy; 2025 Habib's Heltai. Todos os direitos reservados.
+			&copy; 2025 Habibs Heltai. Todos os direitos reservados.
 		</footer>
 	</body>
 </html>

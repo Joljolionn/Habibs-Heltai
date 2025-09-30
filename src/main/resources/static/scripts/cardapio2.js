@@ -4,7 +4,6 @@ const closeModalBtn = document.getElementById("closeModalBtn");
 const finalizarPedidoBtn = document.getElementById("finalizarPedidoBtn");
 const pizzaCustom = document.getElementById("custom");
 const massaSelect = document.getElementById("massa");
-const tamanhoSelect = document.getElementById("tamanho");
 const molhoSelect = document.getElementById("molho");
 const coberturasSelect = document.querySelectorAll(
 	".modal-coberturas input[type='checkbox']",
@@ -18,11 +17,6 @@ function atualizarPreco() {
 	// Massa
 	if (massaSelect && massaSelect.selectedOptions[0]) {
 		preco += Number(massaSelect.selectedOptions[0].dataset.preco || 0);
-	}
-
-	// Tamanho
-	if (tamanhoSelect && tamanhoSelect.selectedOptions[0]) {
-		preco += Number(tamanhoSelect.selectedOptions[0].dataset.preco || 0);
 	}
 
 	// Molho
@@ -57,9 +51,6 @@ function calcularPrecoPizza() {
 	// Massa
 	preco += Number(massaSelect.selectedOptions[0].dataset.preco || 0);
 
-	// Tamanho
-	preco += Number(tamanhoSelect.selectedOptions[0].dataset.preco || 0);
-
 	// Molho
 	preco += Number(molhoSelect.selectedOptions[0].dataset.preco || 0);
 
@@ -79,11 +70,6 @@ class Massa {
 		this.borda = borda;
 	}
 }
-class Tamanho {
-	constructor(medida) {
-		this.medida = medida;
-	}
-}
 class Molho {
 	constructor(sabor) {
 		this.sabor = sabor;
@@ -96,9 +82,8 @@ class Coberturas {
 }
 
 class Pizza {
-	constructor(massa, tamanho, molho, coberturas, preco = 0) {
+	constructor(massa, molho, coberturas, preco = 0) {
 		this.massa = massa;
-		this.tamanho = tamanho;
 		this.molho = molho;
 		this.coberturas = coberturas;
 		this.preco = preco;
@@ -107,14 +92,13 @@ class Pizza {
 	// retorna descrição textual pra colocar no carrinho
 	getDescription() {
 		const massa = this.massa?.borda ?? "N/A";
-		const tamanho = this.tamanho?.medida ?? "N/A";
 		const molho = this.molho?.sabor ?? "N/A";
 		const coberturas =
 			this.coberturas?.sabores && this.coberturas.sabores.length
 				? this.coberturas.sabores.join(", ")
 				: "Nenhuma";
 		return (
-			`Pizza ${tamanho} com massa ${massa}, molho de ${molho}` +
+			`Esfiha com massa ${massa}, molho de ${molho}` +
 			(this.coberturas?.sabores?.length
 				? ` e coberturas: ${coberturas}`
 				: "")
@@ -124,7 +108,6 @@ class Pizza {
 	toPlainObject() {
 		return {
 			massa: this.massa?.borda,
-			tamanho: this.tamanho?.medida,
 			molho: this.molho?.sabor,
 			coberturas: this.coberturas?.sabores || [],
 			preco: this.preco,
@@ -135,17 +118,12 @@ class Pizza {
 class PizzaBuilder {
 	constructor() {
 		this.massa = null;
-		this.tamanho = null;
 		this.molho = null;
 		this.coberturas = [];
 		this.preco = 0;
 	}
 	addMassa(borda) {
 		this.massa = new Massa(borda);
-		return this;
-	}
-	addTamanho(medida) {
-		this.tamanho = new Tamanho(medida);
 		return this;
 	}
 	addMolho(sabor) {
@@ -163,7 +141,6 @@ class PizzaBuilder {
 	build() {
 		return new Pizza(
 			this.massa,
-			this.tamanho,
 			this.molho,
 			this.coberturas,
 			this.preco,
@@ -173,7 +150,6 @@ class PizzaBuilder {
 
 finalizarPedidoBtn.addEventListener("click", function () {
 	const massaNome = massaSelect.value;
-	const tamanhoNome = tamanhoSelect.value;
 	const molhoNome = molhoSelect.value;
 	const coberturasNome = [];
 
@@ -189,14 +165,13 @@ finalizarPedidoBtn.addEventListener("click", function () {
 	const builder = new PizzaBuilder();
 	const pizza = builder
 		.addMassa(massaNome)
-		.addTamanho(tamanhoNome)
 		.addMolho(molhoNome)
 		.addCoberturas(coberturasNome)
 		.setPreco(preco)
 		.build();
 
-	const descricaoHTML = `Pizza à moda da Casa:
-                            massa ${pizza.massa.borda}, ${pizza.tamanho.medida}
+	const descricaoHTML = `Esfiha à moda do Kalifa:
+                            massa ${pizza.massa.borda},
                             com molho sabor ${pizza.molho.sabor} e
                             coberturas: ${pizza.coberturas.sabores.join(", ") || "nenhuma"}`;
 
@@ -204,24 +179,22 @@ finalizarPedidoBtn.addEventListener("click", function () {
 	pizzaModal.style.display = "none";
 });
 document
-	.getElementById("pizza-margherita")
-	.addEventListener("click", () => addToCart("Pizza Margherita", 35));
+	.getElementById("esfiha-carne")
+	.addEventListener("click", () => addToCart("Carne", 35));
 document
-	.getElementById("pizza-calabresa")
-	.addEventListener("click", () => addToCart("Pizza Calabresa", 35));
+	.getElementById("esfiha-calabresa")
+	.addEventListener("click", () => addToCart("Calabresa", 35));
 document
-	.getElementById("pizza-portuguesa")
-	.addEventListener("click", () => addToCart("Pizza Portuguesa", 35));
+	.getElementById("esfiha-queijo")
+	.addEventListener("click", () => addToCart("Queijo", 35));
 document
-	.getElementById("pizza-frango")
-	.addEventListener("click", () => addToCart("Pizza Frango", 35));
+	.getElementById("esfiha-frango")
+	.addEventListener("click", () => addToCart("Frango", 35));
 document
-	.getElementById("pizza-vegetariana")
-	.addEventListener("click", () => addToCart("Pizza Vegetariana", 35));
+	.getElementById("esfiha-vegetariana")
+	.addEventListener("click", () => addToCart("Vegetariana", 35));
 
 massaSelect.addEventListener("change", atualizarPreco);
-
-tamanhoSelect.addEventListener("change", atualizarPreco);
 
 molhoSelect.addEventListener("change", atualizarPreco);
 
